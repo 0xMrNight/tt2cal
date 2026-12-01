@@ -2,6 +2,7 @@ import os, json
 from cal_generator import generate_ical_file
 
 SEM_START = "2026-12-02"
+LAB_END = "2027-04-09"
 SEM_END = "2027-04-16"
 
 SLOTS_PATH = "data/slots.json"
@@ -31,9 +32,10 @@ def load_slots():
         return json.load(f)
 
 def run():
-    global SEM_START, SEM_END
+    global SEM_START, LAB_END, SEM_END
 
     SEM_START = prompt_date("Semester Start", SEM_START)
+    LAB_END = prompt_date("Lab End", LAB_END)
     SEM_END = prompt_date("Semester End", SEM_END)
 
     if not os.path.exists(CLEAN_TT):
@@ -42,7 +44,7 @@ def run():
     
     slots = load_slots()
 
-    generate_ical_file(CLEAN_TT, slots, SEM_START, SEM_END, ICS_OUT)
+    generate_ical_file(CLEAN_TT, slots, SEM_START, SEM_END, ICS_OUT, LAB_END)
 
 if __name__ == "__main__":
     run()
